@@ -1,0 +1,12 @@
+---
+novacdrsite_vm:
+  - rhel8vm1
+  - rhel8vm2
+
+novacdrsite:
+  rhel8vm1:
+    interface_name: "System eth0"
+    ip_address: 192.168.125.232/18
+  rhel8vm2:
+    interface_name: "System eth0"
+    ip_address: 192.168.125.233/18
