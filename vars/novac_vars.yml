@@ -10,6 +10,7 @@ novacdrsite:
   rhel8vm2:
     interface_name: "System eth0"
     ip_address: 192.168.125.233/18
+    
 demodr:
   fedora-drvm:
     interface_name: "Wired connection 1"
