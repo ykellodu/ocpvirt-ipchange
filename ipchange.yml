@@ -19,22 +19,20 @@
     #   register: rhel8vm2_before_ip_change
     #   when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Rhel'
     
-    # - name: Time to show output to customer in GUI
-    #   ansible.builtin.pause:
-    #     seconds: 30
-    #     prompt: "Waiting 30 seconds before changing IP."
+    - name: Time to show output to customer in GUI
+      ansible.builtin.pause:
+        seconds: 30
+        prompt: "Waiting 30 seconds before changing IP."
 
-    # - name: "config ip for the {{inventory_hostname}}"
-    #   block: 
-    #     - name: update interface with new ip
-    #       ansible.builtin.command: "nmcli connection modify '{{ novacdrsite.rhel8vm1.interface_name }}' ipv4.addresses {{ novacdrsite.rhel8vm1.ip_address }} ipv4.method manual"
-          
-    #     - name: deactivate interface
-    #       ansible.builtin.command: "nmcli connection down '{{ novacdrsite.rhel8vm1.interface_name }}'"
+    - name: "config ip for the {{inventory_hostname}}"
+      block: 
+        - name: update interface with new ip
+          ansible.builtin.command: "sudo nmcli connection modify '{{ demodr.fedora-drvm.interface_name }}' ipv4.addresses {{ demodr.fedora-drvm.ip_address }} ipv4.method manual connection.autoconnect yes"
+  
 
-    #     - name: activate interface
-    #       ansible.builtin.command: "nmcli connection up '{{ novacdrsite.rhel8vm1.interface_name }}'"
-    #   when: inventory_hostname == 'rhel8vm1'
+        - name: activate interface
+          ansible.builtin.command: "sudo nmcli connection up '{{ demodr.fedora-drvm.interface_name }}'"
+      when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Fedora'
 
     # - name: "config ip for the {{inventory_hostname}}"
     #   block: 
