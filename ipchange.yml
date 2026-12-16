@@ -5,19 +5,19 @@
     - novac_vars.yml
   tasks:
     - name: show ip address before changing
-      ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm1.interface_name }}' | grep -E 'connection.id|IP4.ADDRESS'"
+      ansible.builtin.shell: "nmcli connection sh '{{ demodr.fedora-drvm.interface_name }}' | grep -E 'connection.id|IP4.ADDRESS'"
       register: vm1_ip_before_change
       when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Fedora'
   
-    - name: show ip address before changing
-      ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm1.interface_name }}' | grep -E 'connection.id|ipv4.addresses'"
-      register: rhel8vm1_before_ip_change
-      when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Rhel'
+    # - name: show ip address before changing
+    #   ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm1.interface_name }}' | grep -E 'connection.id|ipv4.addresses'"
+    #   register: rhel8vm1_before_ip_change
+    #   when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Rhel'
     
-    - name: show ip address before changing
-      ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm2.interface_name }}' | grep -E 'connection.id|ipv4.addresses'"
-      register: rhel8vm2_before_ip_change
-      when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Rhel'
+    # - name: show ip address before changing
+    #   ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm2.interface_name }}' | grep -E 'connection.id|ipv4.addresses'"
+    #   register: rhel8vm2_before_ip_change
+    #   when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Rhel'
     
     # - name: Time to show output to customer in GUI
     #   ansible.builtin.pause:
