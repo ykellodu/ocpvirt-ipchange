@@ -12,9 +12,10 @@
   tasks:
     - name: print things
       debug:
-        msg: "{{ fedora-drvm }}" 
+        msg: "{{ demodr }}"
+        
     - name: show ip address before changing
-      ansible.builtin.shell: "nmcli connection sh '{{ demodr.fedora-drvm.interface_name }}' | grep -E 'connection.id|IP4.ADDRESS'"
+      ansible.builtin.shell: "nmcli connection sh '{{ demodr['fedora-drvm']['interface_name'] }}' | grep -E 'connection.id|IP4.ADDRESS'"
       register: vm1_ip_before_change
       when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Fedora'
   
