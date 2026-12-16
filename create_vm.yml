@@ -11,14 +11,14 @@
         apiVersion: kubevirt.io/v1
         kind: VirtualMachine
         metadata:
-          name: rhel8vm2
-          namespace: novacdcsite
+          name: rhel8vm1
+          namespace: demodc
           labels:
-            app: rhel8vm2
+            app: rhel8vm1
             vm.kubevirt.io/template: rhel8-server-small
             vm.kubevirt.io/template.namespace: openshift
             vm.kubevirt.io/template.revision: '1'
-            vm.kubevirt.io/template.version: v0.32.2
+            vm.kubevirt.io/template.version: v0.35.0
         spec:
           running: true
           template:
@@ -28,7 +28,7 @@
                 vm.kubevirt.io/os: rhel8
                 vm.kubevirt.io/workload: server
               labels:
-                kubevirt.io/domain: rhel8vm2
+                kubevirt.io/domain: rhel8vm1
                 kubevirt.io/size: small
                 network.kubevirt.io/headlessService: headless
             spec:
@@ -47,14 +47,20 @@
                         bus: virtio
                       name: cloudinitdisk
                   interfaces:
-                    - bridge: {}
-                      macAddress: '02:55:f2:00:00:42'
+                    - macAddress: '02:b6:f3:ee:5f:d2'
+                      masquerade: {}
                       model: virtio
-                      name: nic-moccasin-wolverine-10
+                      name: default
                     - bridge: {}
-                      macAddress: '02:55:f2:00:00:43'
+                      macAddress: '02:b6:f3:ee:5f:d3'
                       model: virtio
-                      name: nic-ivory-cow-10
+                      name: nic-plum-bovid-53
+                      state: up
+                    - bridge: {}
+                      macAddress: '02:b6:f3:ee:5f:d4'
+                      model: virtio
+                      name: nic-gray-puffin-15
+                      state: up
                   rng: {}
                 machine:
                   type: pc-q35-rhel9.4.0
@@ -62,16 +68,18 @@
                   guest: 2Gi
                 resources: {}
               networks:
+                - name: default
+                  pod: {}
                 - multus:
-                    networkName: flatvlan
-                  name: nic-moccasin-wolverine-10
+                    networkName: default/vlanflat
+                  name: nic-gray-puffin-15
                 - multus:
-                    networkName: default/ansiblenetwork
-                  name: nic-ivory-cow-10
+                    networkName: default/ansiblenad
+                  name: nic-ivory-tick-42
               terminationGracePeriodSeconds: 180
               volumes:
                 - dataVolume:
-                    name: rhel8vm2
+                    name: rhel8vm1
                   name: rootdisk
                 - cloudInitNoCloud:
                     userData: |
