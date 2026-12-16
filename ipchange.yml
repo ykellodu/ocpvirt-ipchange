@@ -32,11 +32,11 @@
     - name: "config ip for the {{inventory_hostname}}"
       block: 
         - name: update interface with new ip
-          ansible.builtin.command: "sudo nmcli connection modify '{{ demodr.fedora-drvm.interface_name }}' ipv4.addresses {{ demodr.fedora-drvm.ip_address }} ipv4.method manual connection.autoconnect yes"
+          ansible.builtin.command: "sudo nmcli connection modify '{{ demodr['fedora-drvm']['interface_name'] }}' ipv4.addresses {{ demodr['fedora-drvm']['ip_address'] }} ipv4.method manual connection.autoconnect yes"
   
 
         - name: activate interface
-          ansible.builtin.command: "sudo nmcli connection up '{{ demodr.fedora-drvm.interface_name }}'"
+          ansible.builtin.command: "sudo nmcli connection up '{{ demodr['fedora-drvm']['interface_name'] }}'"
       when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Fedora'
 
     # - name: "config ip for the {{inventory_hostname}}"
