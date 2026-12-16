@@ -28,11 +28,6 @@
     #   ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm2.interface_name }}' | grep -E 'connection.id|ipv4.addresses'"
     #   register: rhel8vm2_before_ip_change
     #   when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Rhel'
-    
-    - name: Time to show output to customer in GUI
-      ansible.builtin.pause:
-        seconds: 30
-        prompt: "Waiting 30 seconds before changing IP."
 
     - name: "config ip for the {{inventory_hostname}}"
       block: 
