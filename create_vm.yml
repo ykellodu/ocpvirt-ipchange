@@ -1,0 +1,83 @@
+---
+- name: Create VM on OpenShift Virtualization
+  hosts: localhost
+  connection: local
+  tasks:
+
+  - name: Create a Virtual Machine in OpenShift
+    kubernetes.core.k8s:
+      state: present
+      definition:
+        apiVersion: kubevirt.io/v1
+        kind: VirtualMachine
+        metadata:
+          name: rhel8vm2
+          namespace: novacdcsite
+          labels:
+            app: rhel8vm2
+            vm.kubevirt.io/template: rhel8-server-small
+            vm.kubevirt.io/template.namespace: openshift
+            vm.kubevirt.io/template.revision: '1'
+            vm.kubevirt.io/template.version: v0.32.2
+        spec:
+          running: true
+          template:
+            metadata:
+              annotations:
+                vm.kubevirt.io/flavor: small
+                vm.kubevirt.io/os: rhel8
+                vm.kubevirt.io/workload: server
+              labels:
+                kubevirt.io/domain: rhel8vm2
+                kubevirt.io/size: small
+                network.kubevirt.io/headlessService: headless
+            spec:
+              architecture: amd64
+              domain:
+                cpu:
+                  cores: 1
+                  sockets: 1
+                  threads: 1
+                devices:
+                  disks:
+                    - disk:
+                        bus: virtio
+                      name: rootdisk
+                    - disk:
+                        bus: virtio
+                      name: cloudinitdisk
+                  interfaces:
+                    - bridge: {}
+                      macAddress: '02:55:f2:00:00:42'
+                      model: virtio
+                      name: nic-moccasin-wolverine-10
+                    - bridge: {}
+                      macAddress: '02:55:f2:00:00:43'
+                      model: virtio
+                      name: nic-ivory-cow-10
+                  rng: {}
+                machine:
+                  type: pc-q35-rhel9.4.0
+                memory:
+                  guest: 2Gi
+                resources: {}
+              networks:
+                - multus:
+                    networkName: flatvlan
+                  name: nic-moccasin-wolverine-10
+                - multus:
+                    networkName: default/ansiblenetwork
+                  name: nic-ivory-cow-10
+              terminationGracePeriodSeconds: 180
+              volumes:
+                - dataVolume:
+                    name: rhel8vm2
+                  name: rootdisk
+                - cloudInitNoCloud:
+                    userData: |
+                      #cloud-config
+                      user: cloud-user
+                      password: redhat
+                      chpasswd:
+                        expire: false
+                  name: cloudinitdisk
