@@ -1,8 +1,8 @@
 ---
 - name: Run basic commands
   hosts: all
-  vars_files:
-    - novac_vars.yml
+  # vars_files:
+  #   - novac_vars.yml
   vars:
     demodr:
       fedora-drvm:
