@@ -16,7 +16,7 @@
         
     - name: show ip address before changing
       ansible.builtin.shell: "nmcli connection sh '{{ demodr['fedora-drvm']['interface_name'] }}' | grep -E 'connection.id|IP4.ADDRESS'"
-      register: vm1_ip_before_change
+      register: vm_ip_before_change
       when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Fedora'
   
     # - name: show ip address before changing
@@ -39,48 +39,21 @@
           ansible.builtin.command: "sudo nmcli connection up '{{ demodr['fedora-drvm']['interface_name'] }}'"
       when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Fedora'
 
-    # - name: "config ip for the {{inventory_hostname}}"
-    #   block: 
-    #     - name: update interface with new ip
-    #       ansible.builtin.command: "nmcli connection modify '{{ novacdrsite.rhel8vm2.interface_name }}' ipv4.addresses {{ novacdrsite.rhel8vm2.ip_address }} ipv4.method manual"
-          
-    #     - name: deactivate interface
-    #       ansible.builtin.command: "nmcli connection down '{{ novacdrsite.rhel8vm2.interface_name }}'"
+    - name: Wait for IP to get updated
+      ansible.builtin.pause:
+        seconds: 30
+        prompt: "Waiting 30 seconds to make sure IP address is updated."
 
-    #     - name: activate interface
-    #       ansible.builtin.command: "nmcli connection up '{{ novacdrsite.rhel8vm2.interface_name }}'"
-    #   when: inventory_hostname == 'rhel8vm2'
+    - name: show ip address after changing
+      ansible.builtin.shell: "nmcli connection sh '{{ demodr['fedora-drvm']['interface_name'] }}' | grep -E 'connection.id|IP4.ADDRESS'"
+      register: vm_ip_after_change
+      when: inventory_hostname == 'fedora-drvm' and ansible_distribution == 'Fedora'
 
-    # - name: Wait for IP to get updated
-    #   ansible.builtin.pause:
-    #     seconds: 30
-    #     prompt: "Waiting 30 seconds to make sure IP address is updated."
-
-    # - name: show ip address after changing
-    #   ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm1.interface_name }}' | grep -E 'connection.id|ipv4.addresses'"
-    #   register: rhel8vm1_after_ip_change
-    #   when: inventory_hostname == 'rhel8vm1'
-    
-    # - name: show ip address after changing
-    #   ansible.builtin.shell: "nmcli connection sh '{{ novacdrsite.rhel8vm2.interface_name }}' | grep -E 'connection.id|ipv4.addresses'"
-    #   register: rhel8vm2_after_ip_change
-    #   when: inventory_hostname == 'rhel8vm2'
-    
-    # - name: print hostvars
-    #   debug:
-    #     msg: "{{ hostvars['rhel8vm1']['rhel8vm1_before_ip_change']['stdout'] }}"
-    #   delegate_to: localhost
 
     # - name: print from template
     #   debug: 
     #     msg: "{{ lookup('ansible.builtin.template', '../templates/vm1.j2') }}"
     #   when: inventory_hostname == 'rhel8vm1'
-    
-    # - name: print from template
-    #   debug: 
-    #     msg: "{{ lookup('ansible.builtin.template', '../templates/vm2.j2') }}"
-    #   when: inventory_hostname == 'rhel8vm2'
-
 
     # - name: Send notification email
     #   community.general.mail:
